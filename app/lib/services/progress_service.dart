@@ -25,6 +25,7 @@ class ProgressService {
   static const _flashcardsReviewedKey = 'flashcards_reviewed';
   static const _quizzesTakenKey = 'quizzes_taken';
   static const _speakingDoneKey = 'speaking_done';
+  static const _listeningDrillsKey = 'listening_drills_done';
   static const _speakingItemsKey = 'speaking_items_done';
 
   final FsrsScheduler _fsrs = FsrsScheduler();
@@ -131,6 +132,16 @@ class ProgressService {
     }
 
     cards[wordKey] = updated;
+    await _saveFsrsCards(cards);
+  }
+
+  /// Puts a user-captured card into the FSRS queue immediately. The due date
+  /// is "now", so it shows up in the next review session as high priority.
+  Future<void> addCustomCardToReview(String wordKey) async {
+    await _migrateLeitnerToFsrs();
+    final cards = await _loadFsrsCards();
+    if (cards.containsKey(wordKey)) return;
+    cards[wordKey] = _fsrs.newCard(wordKey, DateTime.now());
     await _saveFsrsCards(cards);
   }
 
@@ -389,6 +400,18 @@ class ProgressService {
     if (current > 0) {
       await prefs.setInt(_speakingDoneKey, current - 1);
     }
+  }
+
+  Future<int> getListeningDrillsDone() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt(_listeningDrillsKey) ?? 0;
+  }
+
+  Future<void> incrementListeningDrills([int count = 1]) async {
+    if (count <= 0) return;
+    final prefs = await SharedPreferences.getInstance();
+    final current = prefs.getInt(_listeningDrillsKey) ?? 0;
+    await prefs.setInt(_listeningDrillsKey, current + count);
   }
 
   Future<String> exportSummary() async {

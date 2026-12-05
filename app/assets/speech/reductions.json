@@ -1,0 +1,52 @@
+{
+  "reductions": [
+    {
+      "formal": "¿Para dónde vas?",
+      "casual": "¿Pa' dónde vas?",
+      "tags": ["para"],
+      "explanation": {"es": "En la habla rápida, 'para' se come la r final: 'pa'.", "en": "In fast speech 'para' loses its final r: 'pa'.", "ar": "في الكلام السريع تُختصر para إلى pa."}
+    },
+    {
+      "formal": "¿Estás cansado?",
+      "casual": "¿Tás cansao?",
+      "tags": ["estás", "cansado"],
+      "explanation": {"es": "'Estás' se acorta a 'tás' y la -o/-d final se relaja: 'cansao'.", "en": "'Estás' shortens to 'tás' and final -o/-d relaxes: 'cansao'.", "ar": "تُختصر estás إلى tás ويُرخى آخر الكلمة: cansao."}
+    },
+    {
+      "formal": "Vamos a ir al cine.",
+      "casual": "Vamo'a ir al cine.",
+      "tags": ["vamos", "a"],
+      "explanation": {"es": "'Vamos a' se fusiona: 'vamo'a'.", "en": "'Vamos a' fuses into 'vamo'a'.", "ar": "تندمج vamos a إلى vamo'a."}
+    },
+    {
+      "formal": "¿Qué es lo que quieres?",
+      "casual": "¿Qué es lo que quiere'?",
+      "tags": ["quieres"],
+      "explanation": {"es": "La -s final se aspira o se pierde en el habla coloquial.", "en": "Final -s is aspirated or dropped in colloquial speech.", "ar": "تُلفظ الـ s الأخيرة بخفة أو تُحذف في الكلام العفوي."}
+    },
+    {
+      "formal": "Me he quedado con todo.",
+      "casual": "Me he quedao con to'",
+      "tags": ["quedado", "todo"],
+      "explanation": {"es": "Los participios y 'todo' pierden la -d/-o final: 'quedao', 'to'.", "en": "Participles and 'todo' drop the final -d/-o: 'quedao', 'to'.", "ar": "تفقد صيغ الماضي والأسماء آخرها: quedao، to."}
+    },
+    {
+      "formal": "Estoy en el trabajo.",
+      "casual": "Toi en el trabajo.",
+      "tags": ["estoy"],
+      "explanation": {"es": "'Estoy' se reduce a 'toi' en el habla muy coloquial.", "en": "'Estoy' reduces to 'toi' in very colloquial speech.", "ar": "تُختصر estoy إلى toi في الكلام الشعبي."}
+    },
+    {
+      "formal": "¿Para el qué lo quieres?",
+      "casual": "¿Pa'l qué lo quiere'?",
+      "tags": ["para el"],
+      "explanation": {"es": "'Para el' se contrae en 'pa'l'.", "en": "'Para el' contracts into 'pa'l'.", "ar": "تُدمج para el إلى pa'l."}
+    },
+    {
+      "formal": "Es que no lo sé.",
+      "casual": "Es que no lo sé, tío.",
+      "tags": ["tío"],
+      "explanation": {"es": "'Tío/tía' no es familiar: es el apelativo universal entre jóvenes en España.", "en": "'Tío/tía' is not 'uncle/aunt': it is the universal address word among young people in Spain.", "ar": "tío/tía ليست عم/عمّة؛ بل نداء شائع بين الشباب في إسبانيا."}
+    }
+  ]
+}

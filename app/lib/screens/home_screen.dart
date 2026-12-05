@@ -21,6 +21,14 @@ import 'verb_screen.dart';
 import 'stats_screen.dart';
 import 'lesson_screen.dart';
 import '../services/ui_text.dart';
+import 'quick_capture_sheet.dart';
+import 'weak_spots_screen.dart';
+import 'speed_round_screen.dart';
+import 'street_kit_screen.dart';
+import 'listening_lab_screen.dart';
+import 'speaking_gym_screen.dart';
+import 'grammar_lab_screen.dart';
+import 'culture_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -217,6 +225,31 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return AppSelectionArea(
       child: Scaffold(
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: () async {
+            final saved = await showQuickCapture(context);
+            if (saved && context.mounted) {
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      uiText(
+                        lang,
+                        ar: 'تم الحفظ',
+                        es: 'Guardado',
+                        other: 'Saved',
+                      ),
+                    ),
+                  ),
+                );
+            }
+          },
+          icon: const Icon(Icons.add),
+          label: Text(
+            uiText(lang, ar: 'التقاط', es: 'Capturar', other: 'Capture'),
+          ),
+        ),
         appBar: AppBar(
           title: Text(
             'Talk To Me Spanish By Mohamed Rafaa Tounekti',
@@ -361,6 +394,176 @@ class _HomeScreenState extends State<HomeScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (_) => const StatsScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.bolt,
+                    label: uiText(
+                      lang,
+                      ar: 'سباق الاسترجاع',
+                      es: 'Sprint de memoria',
+                      other: 'Speed round',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const SpeedRoundScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.warning_amber_rounded,
+                    label: uiText(
+                      lang,
+                      ar: 'نقاط الضعف',
+                      es: 'Puntos débiles',
+                      other: 'Weak spots',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const WeakSpotsScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.map_outlined,
+                    label: uiText(
+                      lang,
+                      ar: 'على الشارع',
+                      es: 'En la calle',
+                      other: 'Street kit',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const StreetKitScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.emergency,
+                    label: uiText(
+                      lang,
+                      ar: 'طوارئ',
+                      es: 'Emergencia',
+                      other: 'Emergency',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (_) =>
+                                    const StreetKitScreen(emergencyOnly: true),
+                          ),
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.hearing,
+                    label: uiText(
+                      lang,
+                      ar: 'مختبر الاستماع',
+                      es: 'Escucha',
+                      other: 'Listening',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const ListeningLabScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.record_voice_over,
+                    label: uiText(
+                      lang,
+                      ar: 'تحدث',
+                      es: 'Hablar',
+                      other: 'Speak',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const SpeakingGymScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.science_outlined,
+                    label: uiText(
+                      lang,
+                      ar: 'مختبر القواعد',
+                      es: 'Gramática',
+                      other: 'Grammar lab',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const GrammarLabScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.people_outline,
+                    label: uiText(
+                      lang,
+                      ar: 'الثقافة',
+                      es: 'Cultura',
+                      other: 'Culture',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const CultureScreen(),
                           ),
                         ),
                   ),

@@ -1,0 +1,184 @@
+{
+  "notes": [
+    {
+      "category": "social",
+      "title": {
+        "es": "Dos besos al saludar",
+        "en": "Two kisses when greeting",
+        "ar": "قُبّلتان عند التحية"
+      },
+      "body": {
+        "es": "En España se saluda con dos besos (empezando por la izquierda) entre mujeres, y entre hombre y mujer. Entre hombres, un apretón de manos o un abrazo. En contextos formales o de trabajo, el apretón de manos es lo seguro.",
+        "en": "In Spain people greet with two kisses (left cheek first) between women, and between men and women. Men shake hands or hug. In formal or work contexts, a handshake is the safe choice.",
+        "ar": "في إسبانيا تتحيّى النساء بقبلتين (من اليسار)، وكذلك الرجل مع المرأة؛ أما الرجال فمصافحة أو عناق. في المواقف الرسمية، المصافحة هي الأنسب."
+      },
+      "phrase": {
+        "es": "¡Encantada!",
+        "en": "Nice to meet you!",
+        "ar": "تفضّلتُ بلقائك!"
+      }
+    },
+    {
+      "category": "culture",
+      "title": {
+        "es": "Horarios de comida",
+        "en": "Meal times",
+        "ar": "أوقات الوجبات"
+      },
+      "body": {
+        "es": "Se come tarde: el almuerzo entre las 14:00 y las 15:30 y la cena a partir de las 21:00. Los restaurantes abren la cocina a esas horas; llegar a las 19:00 a cenar te deja con el local vacío.",
+        "en": "Meals run late: lunch between 14:00 and 15:30, dinner from 21:00. Kitchens open at those hours; arriving at 19:00 for dinner means an empty restaurant.",
+        "ar": "الطعام متأخر: الغداء بين الثانية والثالثة والنصف، والعشاء من التاسعة مساءً. المطاعم تفتح مطبخها في هذه الأوقات."
+      },
+      "phrase": {
+        "es": "¿A qué hora cerráis la cocina?",
+        "en": "What time does the kitchen close?",
+        "ar": "متى يُغلق المطعم مطبخه؟"
+      }
+    },
+    {
+      "category": "social",
+      "title": {
+        "es": "La sobremesa",
+        "en": "The after-meal chat",
+        "ar": "الحديث بعد الطعام"
+      },
+      "body": {
+        "es": "Des de comer, nadie se levanta enseguida: la sobremesa es conversar en la mesa una hora o más. Es un momento social importante; apresurar la cuenta puede parecer frío.",
+        "en": "After eating nobody rushes up: la sobremesa is talking at the table for an hour or more. It is an important social moment; rushing the bill can seem cold.",
+        "ar": "بعد الأكل لا يقف أحد سريعًا؛ \"la sobremesa\" حديث على الطاولة لساعة أو أكثر، وهو لحظة اجتماعية مهمة."
+      },
+      "phrase": {
+        "es": "Nos quedamos de sobremesa.",
+        "en": "We stayed chatting after the meal.",
+        "ar": "بقينا نتحدث بعد الطعام."
+      }
+    },
+    {
+      "category": "social",
+      "title": {
+        "es": "Tú o usted",
+        "en": "Tú or usted",
+        "ar": "تُو أم أوستيد"
+      },
+      "body": {
+        "es": "Entre jóvenes y en situaciones informales se usa 'tú' casi siempre. 'Usted' se reserva para mayores, desconocidos en contextos formales o trato de servicio. Si te tutean, puedes tutearte.",
+        "en": "Among young people and informal settings, 'tú' is used almost always. 'Usted' is for elders, formal strangers or service interactions. If they tuto you, you can tutear back.",
+        "ar": "بين الشباب وفي المواقف العفوية تُستخدم tú دائمًا تقريبًا؛ أما usted فللمسنين أو الرسمي. إن خاطبوك بـ tú يمكنك الرد بالمثل."
+      },
+      "phrase": {
+        "es": "¿Le puedo tutear?",
+        "en": "May I use 'tú' with you?",
+        "ar": "هل يمكنني مخاطبتك بـ tú؟"
+      }
+    },
+    {
+      "category": "culture",
+      "title": {
+        "es": "Ir de tapas",
+        "en": "Going for tapas",
+        "ar": "جولة التاباس"
+      },
+      "body": {
+        "es": "Las tapas son raciones pequeñas para compartir, a menudo con una bebida. Se va de bar en bar ('hacer la ruta de tapas'). Pedir mucho en un solo sitio no es lo normal.",
+        "en": "Tapas are small shared plates, often with a drink. You move from bar to bar ('hacer la ruta de tapas'). Ordering a big meal in one place is not the norm.",
+        "ar": "التاباس أطباق صغيرة تُشارك، غالبًا مع مشروب؛ تتنقل بين الحانات. طلب وجبة كبيرة في مكان واحد ليس المعتاد."
+      },
+      "phrase": {
+        "es": "¿Nos ponen la tapa con la bebida?",
+        "en": "Does the drink come with a tapa?",
+        "ar": "هل يأتي المشروب مع تابا مجانية؟"
+      }
+    },
+    {
+      "category": "social",
+      "title": {
+        "es": "Puntualidad flexible",
+        "en": "Flexible punctuality",
+        "ar": "المرونة في المواعيد"
+      },
+      "body": {
+        "es": "Para quedar con amigos, llegar 10-15 minutos tarde es normal. En el trabajo y en citas médicas se espera puntualidad. Contexto lo cambia todo.",
+        "en": "Meeting friends, arriving 10-15 minutes late is normal. At work and for appointments punctuality is expected. Context changes everything.",
+        "ar": "مع الأصدقاء من الطبيعي التأخر 10-15 دقيقة؛ أما في العمل والمواعيد الرسمية فيُتوقع الالتزام بالوقت."
+      },
+      "phrase": {
+        "es": "Llego un poquito tarde, ¿te importa?",
+        "en": "I'll be a bit late, do you mind?",
+        "ar": "سأتأخر قليلًا، هل تمانع؟"
+      }
+    },
+    {
+      "category": "culture",
+      "title": {
+        "es": "La siesta real",
+        "en": "The real siesta",
+        "ar": "القيلولة الحقيقية"
+      },
+      "body": {
+        "es": "Casi nadie duerme la siesta a diario, pero muchas tiendas pequeñas cierran de 14:00 a 17:00. Las grandes cadenas y los centros comerciales no cierran al mediodía.",
+        "en": "Almost nobody naps daily, but many small shops close 14:00-17:00. Big chains and malls do not close at midday.",
+        "ar": "قلّة من يغطّ في النوم يوميًا، لكن محلات صغيرة كثيرة تغلق من 2 حتى 5 عصرًا؛ السلاسل الكبرى لا تغلق ظهرًا."
+      },
+      "phrase": {
+        "es": "Cierra al mediodía y vuelve a las cinco.",
+        "en": "It closes at midday and reopens at five.",
+        "ar": "يُغلق ظهرًا ويفتح في الخامسة."
+      }
+    },
+    {
+      "category": "culture",
+      "title": {
+        "es": "El fútbol, casi una religión",
+        "en": "Football, almost a religion",
+        "ar": "كرة القدم شبه ديانة"
+      },
+      "body": {
+        "es": "El fútbol llena conversaciones: Real Madrid y Barcelona dividen familias. Preguntar '¿de quién eres?' es una forma común de charla.",
+        "en": "Football fills conversations: Real Madrid and Barcelona split families. Asking '¿de quién eres?' (whose fan are you?) is small talk.",
+        "ar": "كرة القدم تملأ الحديث: ريال مدريد وبرشلونة يفرّقان العائلات؛ سؤال \"مشدّد أي فريق؟\" حديث عادي."
+      },
+      "phrase": {
+        "es": "¿De qué equipo eres?",
+        "en": "Which team do you support?",
+        "ar": "أي فريق تشجّع؟"
+      }
+    },
+    {
+      "category": "social",
+      "title": {
+        "es": "Saludos en la tienda",
+        "en": "Greetings in shops",
+        "ar": "التحية في المتجر"
+      },
+      "body": {
+        "es": "Al entrar a una tienda pequeña se dice 'buenos días' o 'buenas tardes' al dependiente, y 'adiós' o 'hasta luego' al salir. Entrar en silencio parece seco.",
+        "en": "Entering a small shop, say 'buenos días' or 'buenas tardes' to the clerk, and 'adiós' or 'hasta luego' when leaving. Entering silently seems brusque.",
+        "ar": "عند دخول متجر صقل يُقال للبائع \"صباح الخير\" أو \"مساء الخير\"، وعند الخروج \"إلى اللقاء\"؛ الدخول بصمت يبدو جافًا."
+      },
+      "phrase": {
+        "es": "Buenas, ¿tiene bolsa?",
+        "en": "Hi, do you have a bag?",
+        "ar": "مرحبًا، هل لديك كيس؟"
+      }
+    },
+    {
+      "category": "culture",
+      "title": {
+        "es": "Ferias y fiestas locales",
+        "en": "Local fairs and festivals",
+        "ar": "المهرجانات المحلية"
+      },
+      "body": {
+        "es": "Cada ciudad y barrio tiene su feria o fiestas patronales, con casetas, trajes regionales y música hasta de madrugada. Preguntar por 'las fiestas del pueblo' es un tema fácil.",
+        "en": "Every city and neighbourhood has its fair or patron festivals, with tents, regional dresses and music until dawn. Asking about 'las fiestas del pueblo' is an easy topic.",
+        "ar": "لكل مدينة أو حيّ مهرجانها بأكشاك وأزياء تقليدية وموسيقى حتى الفجر؛ سؤال عن \"أعياد البلدة\" موضوع سهل."
+      },
+      "phrase": {
+        "es": "¿Cuándo son las fiestas aquí?",
+        "en": "When are the local festivals here?",
+        "ar": "متى تُقام الأعياد هنا؟"
+      }
+    }
+  ]
+}

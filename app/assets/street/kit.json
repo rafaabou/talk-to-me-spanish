@@ -1,0 +1,103 @@
+{
+  "categories": [
+    {
+      "id": "survival_airport",
+      "emoji": "✈️",
+      "title": {"es": "Aeropuerto", "en": "Airport", "ar": "المطار"},
+      "items": [
+        {"es": "¿Dónde está el check-in?", "en": "Where is check-in?", "ar": "أين مكتب تسجيل الوصول؟", "note": "airport"},
+        {"es": "Mi vuelo se ha cancelado.", "en": "My flight was cancelled.", "ar": "تم إلغاء رحلتي.", "note": "airport"},
+        {"es": "¿Dónde recojo mi maleta?", "en": "Where do I collect my suitcase?", "ar": "أين أستلم حقيبتي؟", "note": "airport"},
+        {"es": "He perdido mi tarjeta de embarque.", "en": "I lost my boarding pass.", "ar": "فقدت بطاقة الصعود.", "note": "airport"},
+        {"es": "¿A qué puerta sale el vuelo a El Cairo?", "en": "Which gate is the Cairo flight leaving from?", "ar": "من أي بوابة تقلع رحلة القاهرة؟", "note": "airport"},
+        {"es": "¿Cuánto cuesta el exceso de equipaje?", "en": "How much is the excess baggage fee?", "ar": "كم تكلفة زيادة الأمتعة؟", "note": "airport"}
+      ]
+    },
+    {
+      "id": "survival_health",
+      "emoji": "🏥",
+      "title": {"es": "Salud y farmacia", "en": "Health and pharmacy", "ar": "الصحة والصيدلية"},
+      "items": [
+        {"es": "Necesito un médico, por favor.", "en": "I need a doctor, please.", "ar": "أحتاج طبيبًا من فضلك.", "note": "health"},
+        {"es": "Me duele aquí desde ayer.", "en": "It hurts here since yesterday.", "ar": "يؤلمني هنا منذ أمس.", "note": "health"},
+        {"es": "Soy alérgico a la penicilina.", "en": "I'm allergic to penicillin.", "ar": "لديّ حساسية من البنسلين.", "note": "health"},
+        {"es": "¿Dónde está la farmacia más cercana?", "en": "Where is the nearest pharmacy?", "ar": "أين أقرب صيدلية؟", "note": "health"},
+        {"es": "¿Tiene algo para el dolor de cabeza?", "en": "Do you have something for a headache?", "ar": "هل لديك شيء للصداع؟", "note": "health"},
+        {"es": "Llamen a una ambulancia.", "en": "Call an ambulance.", "ar": "اتصلوا بسيارة إسعاف.", "note": "health"}
+      ]
+    },
+    {
+      "id": "survival_emergency",
+      "emoji": "🚨",
+      "title": {"es": "Emergencias", "en": "Emergencies", "ar": "الطوارئ"},
+      "items": [
+        {"es": "¡Socorro!", "en": "Help!", "ar": "النجدة!", "note": "emergency"},
+        {"es": "He perdido mi pasaporte.", "en": "I lost my passport.", "ar": "فقدت جواز سفري.", "note": "emergency"},
+        {"es": "Quiero presentar una denuncia.", "en": "I want to file a report.", "ar": "أريد تقديم شكوى رسمية.", "note": "emergency"},
+        {"es": "Me han robado el móvil.", "en": "My phone was stolen.", "ar": "سُرق هاتفي.", "note": "emergency"},
+        {"es": "¿Dónde está la comisaría?", "en": "Where is the police station?", "ar": "أين قسم الشرطة؟", "note": "emergency"}
+      ]
+    },
+    {
+      "id": "survival_restaurant",
+      "emoji": "🍽️",
+      "title": {"es": "Restaurante", "en": "Restaurant", "ar": "المطعم"},
+      "items": [
+        {"es": "La carta, por favor.", "en": "The menu, please.", "ar": "قائمة الطعام من فضلك.", "note": "restaurant"},
+        {"es": "¿Qué llevan los huevos rotos?", "en": "What's in the huevos rotos?", "ar": "ما مكوّنات البيض المفروم؟", "note": "restaurant"},
+        {"es": "Sin gluten, por favor.", "en": "Gluten-free, please.", "ar": "بدون غلوتين من فضلك.", "note": "restaurant"},
+        {"es": "La cuenta, por favor.", "en": "The bill, please.", "ar": "الحساب من فضلك.", "note": "restaurant"},
+        {"es": "¿Está incluido el servicio?", "en": "Is the service included?", "ar": "هل الخدمة مشمولة؟", "note": "restaurant"},
+        {"es": "Para llevar, por favor.", "en": "To take away, please.", "ar": "للطلب الخارجي من فضلك.", "note": "restaurant"}
+      ]
+    },
+    {
+      "id": "survival_transport",
+      "emoji": "🚇",
+      "title": {"es": "Transporte", "en": "Transport", "ar": "المواصلات"},
+      "items": [
+        {"es": "¿Dónde está la estación de metro?", "en": "Where is the metro station?", "ar": "أين محطة المترو؟", "note": "transport"},
+        {"es": "Un billete de ida y vuelta, por favor.", "en": "A return ticket, please.", "ar": "تذكرة ذهاب وعودة من فضلك.", "note": "transport"},
+        {"es": "¿Este tren va a Atocha?", "en": "Does this train go to Atocha?", "ar": "هل يذهب هذا القطار إلى أتوتشا؟", "note": "transport"},
+        {"es": "¿Dónde puedo recargar la tarjeta?", "en": "Where can I top up the card?", "ar": "أين يمكنني شحن البطاقة؟", "note": "transport"},
+        {"es": "Bájeme en la próxima parada, por favor.", "en": "Let me off at the next stop, please.", "ar": "أنزلني في الموقف التالي من فضلك.", "note": "transport"}
+      ]
+    },
+    {
+      "id": "survival_hotel",
+      "emoji": "🏨",
+      "title": {"es": "Hotel", "en": "Hotel", "ar": "الفندق"},
+      "items": [
+        {"es": "Tengo una reserva a nombre de…", "en": "I have a reservation under the name of…", "ar": "لديّ حجز باسم…", "note": "hotel"},
+        {"es": "¿A qué hora es el desayuno?", "en": "What time is breakfast?", "ar": "في أي وقت الفطور؟", "note": "hotel"},
+        {"es": "El aire acondicionado no funciona.", "en": "The air conditioning doesn't work.", "ar": "المكيّف لا يعمل.", "note": "hotel"},
+        {"es": "¿Hay wifi gratis?", "en": "Is there free wifi?", "ar": "هل توجد شبكة واي فاي مجانية؟", "note": "hotel"},
+        {"es": "¿Me pueden guardar el equipaje?", "en": "Can you keep my luggage?", "ar": "هل يمكنكم حفظ أمتعتي؟", "note": "hotel"}
+      ]
+    },
+    {
+      "id": "survival_shopping",
+      "emoji": "🛍️",
+      "title": {"es": "Compras", "en": "Shopping", "ar": "التسوق"},
+      "items": [
+        {"es": "Solo estoy mirando, gracias.", "en": "I'm just looking, thanks.", "ar": "أتفرّج فقط، شكرًا.", "note": "shopping"},
+        {"es": "¿Puedo probármelo?", "en": "Can I try it on?", "ar": "هل يمكنني تجربته؟", "note": "shopping"},
+        {"es": "¿Tiene una talla más grande?", "en": "Do you have a bigger size?", "ar": "هل لديكم مقاس أكبر؟", "note": "shopping"},
+        {"es": "¿Me da el ticket, por favor?", "en": "Can I have the receipt, please?", "ar": "أعطني الإيصال من فضلك.", "note": "shopping"},
+        {"es": "¿Se puede pagar con tarjeta?", "en": "Can I pay by card?", "ar": "هل يمكن الدفع بالبطاقة؟", "note": "shopping"}
+      ]
+    },
+    {
+      "id": "survival_directions",
+      "emoji": "🧭",
+      "title": {"es": "Direcciones", "en": "Directions", "ar": "الاتجاهات"},
+      "items": [
+        {"es": "¿Dónde está el centro?", "en": "Where is the centre?", "ar": "أين المركز؟", "note": "directions"},
+        {"es": "¿Está lejos de aquí?", "en": "Is it far from here?", "ar": "هل هو بعيد من هنا؟", "note": "directions"},
+        {"es": "Gire a la derecha en el semáforo.", "en": "Turn right at the traffic light.", "ar": "انعطف يمينًا عند الإشارة.", "note": "directions"},
+        {"es": "Siga recto dos calles.", "en": "Go straight for two streets.", "ar": "امشِ مستقيمًا شارعين.", "note": "directions"},
+        {"es": "Perdone, ¿estoy perdido?", "en": "Excuse me, I'm lost.", "ar": "عفوًا، لقد تاهت.", "note": "directions"}
+      ]
+    }
+  ]
+}

@@ -9,11 +9,16 @@ class AppState extends ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.system;
   double _zoom = 1.0;
   bool _showEnglishTranslation = false;
+  int _speakingSecondsToday = 0;
+  int _speakingGoalMinutes = 10;
+  String _speakingDate = '';
   String get lang => _lang;
   double get speed => _speed;
   int get repeat => _repeat;
   ThemeMode get themeMode => _themeMode;
   double get zoom => _zoom;
+  int get speakingSecondsToday => _speakingSecondsToday;
+  int get speakingGoalMinutes => _speakingGoalMinutes;
 
   /// Whether the English line is shown under every course sentence. Arabic is
   /// always shown and is not affected by this switch.
@@ -32,6 +37,13 @@ class AppState extends ChangeNotifier {
     // The stored key keeps its original name so nobody's saved setting is lost
     // when the switch changed meaning from "all languages" to "English only".
     _showEnglishTranslation = prefs.getBool('ui_all_languages') ?? false;
+    _speakingGoalMinutes = prefs.getInt('speaking_goal_minutes') ?? 10;
+    _speakingDate = prefs.getString('speaking_date') ?? '';
+    final today = _today();
+    _speakingSecondsToday =
+        _speakingDate == today
+            ? (prefs.getInt('speaking_seconds_today') ?? 0)
+            : 0;
     final theme = prefs.getString('ui_theme') ?? 'system';
     _themeMode =
         theme == 'dark'
@@ -40,6 +52,11 @@ class AppState extends ChangeNotifier {
             ? ThemeMode.light
             : ThemeMode.system;
     notifyListeners();
+  }
+
+  String _today() {
+    final now = DateTime.now();
+    return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {
@@ -90,6 +107,26 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('ui_all_languages', value);
+  }
+
+  Future<void> setSpeakingGoalMinutes(int minutes) async {
+    _speakingGoalMinutes = minutes.clamp(1, 60);
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('speaking_goal_minutes', _speakingGoalMinutes);
+  }
+
+  Future<void> addSpeakingSeconds(int seconds) async {
+    final today = _today();
+    if (_speakingDate != today) {
+      _speakingDate = today;
+      _speakingSecondsToday = 0;
+    }
+    _speakingSecondsToday += seconds;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('speaking_date', _speakingDate);
+    await prefs.setInt('speaking_seconds_today', _speakingSecondsToday);
   }
 
   bool get isRtl => _lang == 'ar';

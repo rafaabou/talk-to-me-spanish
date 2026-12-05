@@ -1,0 +1,64 @@
+{
+  "friends": [
+    {
+      "es": "embarazada",
+      "looksLike": "embarrassed",
+      "means": {"es": "en estado (de embarazo)", "en": "pregnant", "ar": "حامل"},
+      "note": {"es": "Avergonzado se dice 'avergonzado' o 'apenado'.", "en": "Embarrassed is 'avergonzado' or 'apenado'.", "ar": "المُحرَج يُقال له avergonzado أو apenado."}
+    },
+    {
+      "es": "actual",
+      "looksLike": "actual",
+      "means": {"es": "que existe ahora; real", "en": "current; real", "ar": "حالي؛ فعلي"},
+      "note": {"es": "'Actualmente' significa 'currently', no 'actually'. Eso es 'de hecho'.", "en": "'Actualmente' means 'currently', not 'actually'. That is 'de hecho'.", "ar": "Actualmente تعني حاليًا؛ أما actually فهي de hecho."}
+    },
+    {
+      "es": "éxito",
+      "looksLike": "exit",
+      "means": {"es": "logro, resultado positivo", "en": "success", "ar": "نجاح"},
+      "note": {"es": "La salida es 'la salida'. 'Éxito' es triunfo.", "en": "The exit is 'la salida'. 'Éxito' means triumph.", "ar": "المخرج هو la salida؛ أما éxito فتعني النجاح."}
+    },
+    {
+      "es": "fábrica",
+      "looksLike": "fabric",
+      "means": {"es": "planta industrial", "en": "factory", "ar": "مصنع"},
+      "note": {"es": "La tela es 'la tela'. 'Fábrica' produce cosas.", "en": "Fabric is 'la tela'. 'Fábrica' manufactures things.", "ar": "القماش هي la tela؛ أما fábrica فمصنع."}
+    },
+    {
+      "es": "soportar",
+      "looksLike": "to support",
+      "means": {"es": "tolerar, aguantar", "en": "to put up with, tolerate", "ar": "يحتمل، يتحمّل"},
+      "note": {"es": "Apoyar a alguien es 'apoyar', no 'soportar'.", "en": "Supporting someone is 'apoyar', not 'soportar'.", "ar": "دعم شخص هو apoyar وليس soportar."}
+    },
+    {
+      "es": "realizar",
+      "looksLike": "to realize",
+      "means": {"es": "llevar a cabo, hacer", "en": "to carry out, accomplish", "ar": "ينفّذ، ينجز"},
+      "note": {"es": "Darse cuenta es 'darse cuenta (de)'.", "en": "To realize is 'darse cuenta (de)'.", "ar": "إدراك الأمر هو darse cuenta."}
+    },
+    {
+      "es": "recordar",
+      "looksLike": "to record",
+      "means": {"es": "acordarse de algo", "en": "to remember", "ar": "يتذكّر"},
+      "note": {"es": "Grabar un vídeo es 'grabar'.", "en": "Recording a video is 'grabar'.", "ar": "تسجيل فيديو هو grabar."}
+    },
+    {
+      "es": "pretender",
+      "looksLike": "to pretend",
+      "means": {"es": "aspirar a, intentar conseguir", "en": "to aim to, intend", "ar": "يقصد، يطمح إلى"},
+      "note": {"es": "Fingir es 'fingir' o 'hacer como que…'.", "en": "To pretend is 'fingir' or 'hacer como que…'.", "ar": "التظاهر هو fingir أو hacer como que."}
+    },
+    {
+      "es": "carpeta",
+      "looksLike": "carpet",
+      "means": {"es": "carpeta de archivos o del ordenador", "en": "folder", "ar": "ملف أو مجلد"},
+      "note": {"es": "La alfombra es 'la alfombra'.", "en": "The carpet is 'la alfombra'.", "ar": "السجادة هي la alfombra."}
+    },
+    {
+      "es": "largo",
+      "looksLike": "large",
+      "means": {"es": "de mucha longitud", "en": "long", "ar": "طويل"},
+      "note": {"es": "Grande es 'grande'. 'Largo' habla de longitud.", "en": "Big is 'grande'. 'Largo' refers to length.", "ar": "الكبير grande؛ أما largo فتعني طويل."}
+    }
+  ]
+}

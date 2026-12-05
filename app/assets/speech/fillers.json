@@ -1,0 +1,84 @@
+{
+  "fillers": [
+    {
+      "es": "este…",
+      "en": "um…",
+      "ar": "إيه… (تردد)",
+      "note": {
+        "es": "El relleno más común al pensar. Ojo: no confundir con el artículo 'este'.",
+        "en": "The most common thinking filler. Careful: not the demonstrative 'este'.",
+        "ar": "أشهر صوت تردد عند التفكير؛ ليس أداة الإشارة este."
+      }
+    },
+    {
+      "es": "o sea…",
+      "en": "I mean… / so…",
+      "ar": "أي… / يعني…",
+      "note": {
+        "es": "Reformula o explica lo anterior. Muy usado por hablantes jóvenes.",
+        "en": "Rephrases or explains the previous idea. Very common among young speakers.",
+        "ar": "يُعيد صياغة الكلام السابق؛ شائع جدًا عند الشباب."
+      }
+    },
+    {
+      "es": "bueno…",
+      "en": "well…",
+      "ar": "حسنًا…",
+      "note": {
+        "es": "Abre o cierra un tema, o suaviza una respuesta.",
+        "en": "Opens or closes a topic, or softens an answer.",
+        "ar": "يفتح أو يغلق الموضوع، أو يلطّف الرد."
+      }
+    },
+    {
+      "es": "¿vale?",
+      "en": "okay? / right?",
+      "ar": "حسنًا؟ / اتفقنا؟",
+      "note": {
+        "es": "Busca confirmación al terminar una frase. España lo usa constantemente.",
+        "en": "Seeks agreement at the end of a sentence. Constant in Spain.",
+        "ar": "يطلب التأكيد في نهاية الجملة؛ شائع جدًا في إسبانيا."
+      }
+    },
+    {
+      "es": "en plan…",
+      "en": "like… / in a … way",
+      "ar": "يعني بطريقة…",
+      "note": {
+        "es": "Introduce una explicación informal: 'estaba en plan nervioso'.",
+        "en": "Introduces an informal explanation: 'estaba en plan nervioso'.",
+        "ar": "يقدّم شرحًا عفويًا: \"كان متوترًا نوعًا ما\"."
+      }
+    },
+    {
+      "es": "pues…",
+      "en": "well… / so…",
+      "ar": "إذن… / حسنًا…",
+      "note": {
+        "es": "Relleno universal: duda, pausa o comienzo de respuesta.",
+        "en": "Universal filler: doubt, pause or the start of an answer.",
+        "ar": "حشو متعدد الاستخدامات: شك أو وقفة أو بداية جواب."
+      }
+    },
+    {
+      "es": "a ver…",
+      "en": "let's see…",
+      "ar": "لنرَ… / هيا نرَ…",
+      "note": {
+        "es": "Gana tiempo antes de explicar o resolver algo.",
+        "en": "Buys time before explaining or solving something.",
+        "ar": "يكسب وقتًا قبل الشرح أو الحل."
+      }
+    },
+    {
+      "es": "¿sabes?",
+      "en": "you know?",
+      "ar": "تعرف؟",
+      "note": {
+        "es": "Comprueba que el otro sigue la conversación.",
+        "en": "Checks that the other person is following.",
+        "ar": "يتأكد أن الطرف الآخر يتابع الحديث."
+      }
+    }
+  ]
+}
