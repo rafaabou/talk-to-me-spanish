@@ -1,8 +1,8 @@
 # User Guide — Talk To Me Spanish
 
-**Version 1.10.2** | By Mohamed Rafaa Tounekti
+**Version 1.10.11**
 
-Learn Spanish from zero to fluency. 100% offline, trilingual (Spanish + English + Arabic).
+Learn Spanish from zero to fluency. 100% offline, trilingual (Spanish + English + Arabic). Written for app users: every screen explains what you see and what it does.
 
 ---
 
@@ -46,6 +46,8 @@ The app never shows the same exercise twice in a lesson: exercises that repeat w
 ---
 
 ## Home Screen
+
+The home screen collects every practice surface: lessons, flashcards, street survival kit, culture notes, grammar lab, listening lab, speaking gym, speed round, weak spots and quick capture.
 
 The home screen is your dashboard with:
 

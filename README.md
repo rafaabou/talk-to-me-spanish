@@ -1,15 +1,83 @@
 # Talk To Me Spanish
 
-[![CI](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-125%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-spanish) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![CI](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-171%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-spanish) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-**Latest release: v1.10.11** | By Mohamed Rafaa Tounekti
+**Latest release: v1.10.11** — see the [Changelog](#changelog) and the Releases page.
 
-Offline-first **Spanish** learning app (Flutter, Android). 72 CEFR lessons (A1-C2), 1,816 verbs with 8 tenses, FSRS flashcards, quizzes, trilingual UI (ES/EN/AR), TTS audio, verb conjugation browser, **voice conversation practice (roleplay + free Q&A)**, and full DevSecOps CI/CD pipeline — 100% offline.
+Offline-first **Spanish** learning app for Arabic speakers (Flutter, Android). 72 CEFR lessons (A1–C2), 1,816 verbs in 8 tenses, FSRS flashcards, quizzes, a trilingual ES/EN/AR interface with RTL support, bundled `.opus` audio, voice conversation practice, street survival decks, culture notes, grammar and listening labs, speaking drills and timed speed rounds — with **no network permission** in the Android manifest.
 
 - Package: `com.rafaabou.eszero_hero`
-- Min SDK: 24 (Android 7.0) | Target: arm64 release APK (~60 MB)
-- Course content: `app/assets/course/` (72 lessons + index.json + verbs.json)
-- Audio: `app/assets/audio/` (7,857 offline .opus clips, MD5-keyed, 100% coverage)
+- Min SDK: 24 (Android 7.0) · release APK: arm64 (~68 MB)
+- Course content: `app/assets/course/` (72 lessons + `index.json` + `verbs.json`)
+- Audio: `app/assets/audio/` (~8,310 offline `.opus` clips, MD5-keyed)
+- Tests: 171 passing · analyzer: 0 issues
+
+---
+
+## How to read this repository
+
+Read in this order; each step assumes the one before it.
+
+1. **This README** — what the app is, where things live, and how to run the gates.
+2. [ARCHITECTURE.md](ARCHITECTURE.md) — runtime structure, data flow, persistence and the offline invariant.
+3. [CONTRIBUTING.md](CONTRIBUTING.md) — branches, commits, review and the definition of done.
+4. [SECURITY.md](SECURITY.md) and [PRIVACY_POLICY.md](PRIVACY_POLICY.md) — threat model and the no-network promise.
+5. [USER_GUIDE.md](USER_GUIDE.md) — end-user behaviour, including the offline speech pack.
+6. **Source**, top-down: `app/lib/main.dart` → `app/lib/models/` → `app/lib/services/` → `app/lib/screens/` → `app/lib/widgets/`.
+
+---
+
+## Repository map
+
+| Path | What it is | Owned by |
+| --- | --- | --- |
+| `app/lib/main.dart` | App entry, theme, Provider wiring | Flutter |
+| `app/lib/models/` | `TriText`, `Lesson`, `VocabWord`, `VerbInfo`, street/culture/speech models | Flutter |
+| `app/lib/services/` | State, persistence, FSRS, audio, speech, content loaders, drills, weak spots | Flutter |
+| `app/lib/screens/` | Home, Lessons, Cards, Verbs, Stats, Account, Street kit, Culture, labs, Speed round | Flutter |
+| `app/lib/widgets/` | Shared UI: `TriBlock`, `AudioButton`, selection area | Flutter |
+| `app/assets/course/` | Lesson JSON, `levels/index.json`, `verbs.json` | Python pipeline (`tools/`) |
+| `app/assets/audio/` | MD5-keyed `.opus` clips | `tools/gen_audio.py` |
+| `app/assets/street/` | Street survival deck (`kit.json`) | Content editors |
+| `app/assets/culture/` | Culture notes (`notes.json`) | Content editors |
+| `app/assets/speech/` | Fillers, false friends, reductions | Content editors |
+| `app/android/` | Launcher shortcuts, notifications, Gradle | Android |
+| `app/test/` | Unit and widget tests (171) | Flutter |
+
+---
+
+## Tool ownership
+
+| Concern | Edit here | Do not | After editing |
+| --- | --- | --- | --- |
+| Lesson content | `app/assets/course/levels/*.json` | hand-edit generated `index.json` | run `python tools/build_index.py`, then the test suite |
+| Audio | `tools/gen_audio.py` | rename `.opus` files by hand (names are MD5 keys) | regenerate audio, run the audio tests |
+| Verbs | `app/assets/course/verbs.json` | edit the generated file manually | regenerate and run tests |
+| Street decks | `app/assets/street/kit.json` | leave an item without `es` | run `flutter test test/street_kit_test.dart` |
+| Speech decks | `app/assets/speech/*.json` | add an entry without `es` | run `flutter test test/speech_drills_test.dart test/grammar_lab_test.dart` |
+| Culture notes | `app/assets/culture/notes.json` | add a note without `es` body | run `flutter test test/culture_note_test.dart` |
+| Native Android | `app/android/app/src/main/` | add `INTERNET` or `ACCESS_NETWORK_STATE` | `flutter build apk` + review manifest diff |
+| CI | `.github/workflows/` | diverge from the local gate commands | keep the gates below identical |
+
+---
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. The short version:
+
+- Branch from `main`; keep one logical change per pull request.
+- Keep the offline invariant: no new network permissions or cloud calls.
+- New services and widgets need tests under `app/test/`.
+
+Definition of done — run all four from `app/` and paste the results in the PR:
+
+```bash
+cd app
+flutter pub get
+dart format --output=none --set-exit-if-changed .
+flutter analyze --fatal-infos
+flutter test -j 1
+```
 
 ---
 
