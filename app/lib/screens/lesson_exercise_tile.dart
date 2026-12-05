@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/course_models.dart';
 import '../widgets/audio_button.dart';
 import '../widgets/tri_block.dart';
+import '../services/exercise_source.dart';
 import '../services/ui_text.dart';
 
 class _ReorderItem {
@@ -62,6 +63,41 @@ class _ExerciseTileState extends State<ExerciseTile> {
   bool get _isMatchPairs => widget.e.type == 'match_pairs';
 
   bool get _isListeningMCQ => widget.e.type == 'listening_mcq';
+
+  /// The English sentence a translation or writing exercise asks for. It is
+  /// the only part of those prompts the learner has to hear before answering.
+  String? get _englishSource {
+    final type = widget.e.type;
+    if (type != 'translation' && type != 'writing') return null;
+    return exerciseEnglishSource(widget.e.prompt.es);
+  }
+
+  Widget _buildListenRow(BuildContext context, String source) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Row(
+        children: [
+          AudioButton(
+            text: source,
+            lang: 'en',
+            uiLang: widget.lang,
+            compact: true,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              source,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontStyle: FontStyle.italic,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   /// "Audio 2/4" style label so repeated audio drills are distinguishable.
   String? get _drillLabel {
@@ -284,6 +320,8 @@ class _ExerciseTileState extends State<ExerciseTile> {
                   ),
               ],
             ),
+            if (_englishSource != null)
+              _buildListenRow(context, _englishSource!),
             const SizedBox(height: 8),
             if (_isReorder)
               _buildReorder(context, lang)

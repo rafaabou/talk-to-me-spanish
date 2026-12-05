@@ -81,7 +81,13 @@ class AudioService {
       final times = repeat.clamp(1, 10);
       for (var i = 0; i < times; i++) {
         final completer = Completer<ProcessingState>();
+        var started = false;
         final sub = player.processingStateStream.listen((s) {
+          // processingStateStream is a BehaviorSubject: on subscribe it
+          // replays the last value, which is `completed` from the previous
+          // pass. Ignoring it until this pass is playing is what makes the
+          // repeat count actually repeat instead of racing through the loop.
+          if (!started) return;
           if (!completer.isCompleted &&
               (s == ProcessingState.completed || s == ProcessingState.idle)) {
             completer.complete(s);
@@ -89,6 +95,7 @@ class AudioService {
         });
         try {
           await player.seek(Duration.zero);
+          started = true;
           await player.play();
           await completer.future.timeout(
             const Duration(seconds: 60),

@@ -17,6 +17,7 @@ import 'lesson_exercise_tile.dart';
 import 'lesson_search_sheet.dart';
 import 'lesson_sections.dart';
 import 'conversation_screen.dart';
+import 'flashcard_screen.dart';
 import '../services/conversation_turn_engine.dart';
 
 class LessonScreen extends StatefulWidget {
@@ -517,6 +518,25 @@ class _LessonScreenState extends State<LessonScreen> {
                   ar: 'إكمال الدرس',
                   es: 'Marcar lección completada',
                   other: 'Mark lesson complete',
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed:
+                  () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => FlashcardScreen(lesson: lesson.id),
+                    ),
+                  ),
+              icon: const Icon(Icons.style),
+              label: Text(
+                uiText(
+                  lang,
+                  ar: 'راجع كلمات هذا الدرس',
+                  es: 'Practicar las palabras de esta lección',
+                  other: 'Practice this lesson',
                 ),
               ),
             ),

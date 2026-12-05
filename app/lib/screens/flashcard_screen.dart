@@ -19,10 +19,14 @@ class FlashcardScreen extends StatefulWidget {
   /// Maximum cards in a weak review session.
   final int limit;
 
+  /// Restrict the deck to one lesson's vocabulary, for "practice this lesson".
+  final String? lesson;
+
   const FlashcardScreen({
     super.key,
     this.weakestFirst = false,
     this.limit = 20,
+    this.lesson,
   });
 
   @override
@@ -65,13 +69,16 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     final words = <VocabWord>[];
     final keys = <String>[];
     final examples = <String, TriText>{};
+    final lessonOnly = widget.lesson != null;
     for (final v in index.vocab) {
       final key = v.key;
+      // A lesson review shows every word of that lesson, due or not.
+      if (lessonOnly && v.lesson != widget.lesson) continue;
+      if (weakKeys != null && !weakKeys.contains(key)) continue;
       final inSrs = allKeys.contains(key);
       final isDue = due.containsKey(key);
       final isUnseen = !inSrs;
-      if (weakKeys != null && !weakKeys.contains(key)) continue;
-      if (isDue || (!_dueOnly && isUnseen)) {
+      if (isDue || lessonOnly || (!_dueOnly && isUnseen)) {
         words.add(VocabWord(v.text.es, v.ipa, v.text.en, v.text.ar));
         keys.add(key);
         if (v.example != null) examples[key] = v.example!;

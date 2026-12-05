@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-125%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-spanish) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-**Latest release: v1.10.2** | By Mohamed Rafaa Tounekti
+**Latest release: v1.10.11** | By Mohamed Rafaa Tounekti
 
 Offline-first **Spanish** learning app (Flutter, Android). 72 CEFR lessons (A1-C2), 1,816 verbs with 8 tenses, FSRS flashcards, quizzes, trilingual UI (ES/EN/AR), TTS audio, verb conjugation browser, **voice conversation practice (roleplay + free Q&A)**, and full DevSecOps CI/CD pipeline — 100% offline.
 
@@ -580,6 +580,14 @@ Apache-2.0 — see `LICENSE` and `NOTICE`.
 ---
 
 ## Changelog
+
+### v1.10.11 — parity with the Portuguese app
+
+- The repeat count played each clip once: the same BehaviourSubject replay bug as the Portuguese app; it now waits for the pass to actually start, so ×10 really repeats.
+- Audio clips cached by older builds are re-extracted once per version at launch, fixing clips that kept failing after an update.
+- New: each lesson has a "Practice this lesson" button that opens flashcards with exactly that lesson's vocabulary.
+- New: translation and writing exercises show the English sentence with a speaker, backed by 360 newly generated English clips.
+- Tests: 132 passing.
 
 ### v1.10.2 (2026-10-06) — quiz best-score storage fix + CI green end-to-end
 

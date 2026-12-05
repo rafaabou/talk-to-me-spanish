@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/main_shell.dart';
 import 'screens/flashcard_screen.dart';
 import 'screens/onboarding_screen.dart';
@@ -9,7 +11,27 @@ import 'services/app_state.dart';
 import 'services/progress_service.dart';
 import 'services/ui_text.dart';
 
-void main() {
+/// Bump when the bundled audio changes.
+// shortcut: a clip interrupted mid-write stays stale until the next bump;
+// clear the app cache manually if that ever happens.
+const _audioCacheVersion = '1.10.11';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // just_audio copies each asset to a cache file and only writes it when the
+  // file is missing, so a clip that was broken in an older build kept playing
+  // the stale copy after an update. Clearing re-extracts from the APK, but
+  // doing it on every launch deleted the extracted copies and slowed the first
+  // play after each start, so it runs once per version instead.
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getString('audio_cache_version') != _audioCacheVersion) {
+    try {
+      await AudioPlayer.clearAssetCache();
+      await prefs.setString('audio_cache_version', _audioCacheVersion);
+    } catch (_) {
+      // The cache directory does not exist until something has played once.
+    }
+  }
   runApp(const EszeroApp());
 }
 
