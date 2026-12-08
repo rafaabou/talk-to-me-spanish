@@ -15,6 +15,18 @@ class AudioService {
   double speed = 1.0;
   int repeat = 1;
 
+  /// Playlist playback registers here so one-off clips pause it instead of
+  /// playing over the top of it.
+  static final List<void Function()> _interrupters = [];
+
+  static void addInterrupter(void Function() interrupt) {
+    if (!_interrupters.contains(interrupt)) _interrupters.add(interrupt);
+  }
+
+  static void removeInterrupter(void Function() interrupt) {
+    _interrupters.remove(interrupt);
+  }
+
   AudioPlayer get _audioPlayer {
     final p = _player;
     if (p != null) return p;
@@ -33,6 +45,9 @@ class AudioService {
   }
 
   Future<bool> playAsset(String assetPath) async {
+    for (final interrupt in List<void Function()>.of(_interrupters)) {
+      interrupt();
+    }
     if (kIsWeb) {
       return _playAssetWeb(assetPath);
     }

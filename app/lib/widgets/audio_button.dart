@@ -11,12 +11,16 @@ class AudioButton extends StatelessWidget {
   final String? uiLang;
   final bool compact;
 
+  /// Overrides the one-off clip with playlist playback (street kit bar).
+  final VoidCallback? onPressed;
+
   const AudioButton({
     super.key,
     required this.text,
     required this.lang,
     this.uiLang,
     this.compact = false,
+    this.onPressed,
   });
 
   Future<void> _play(BuildContext context) async {
@@ -48,8 +52,13 @@ class AudioButton extends StatelessWidget {
       icon: const Icon(Icons.volume_up),
       iconSize: compact ? 18 : 22,
       color: Theme.of(context).colorScheme.primary,
-      tooltip: uiText(lang, ar: 'استمع', es: 'Escuchar', other: 'Listen'),
-      onPressed: () => _play(context),
+      tooltip: uiText(
+        uiLang ?? lang,
+        ar: 'استمع',
+        es: 'Escuchar',
+        other: 'Listen',
+      ),
+      onPressed: onPressed ?? () => _play(context),
     );
   }
 }

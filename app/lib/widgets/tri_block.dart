@@ -32,14 +32,27 @@ class TriBlock extends StatelessWidget {
   final TriText text;
   final bool audio;
   final bool compact;
+
+  /// Renders the course sentence at headline size, for the emergency cards.
+  final bool large;
+
+  /// Overrides the sentence colour when the card background is a container
+  /// colour (the emergency deck uses `errorContainer`).
+  final Color? color;
   final String? contentLangOverride;
+
+  /// Replaces the one-off clip with playlist playback (street kit bar).
+  final VoidCallback? onPlay;
 
   const TriBlock(
     this.text, {
     super.key,
     this.audio = false,
     this.compact = false,
+    this.large = false,
+    this.color,
     this.contentLangOverride,
+    this.onPlay,
   });
 
   String get _contentLang => contentLangOverride ?? contentLang;
@@ -50,7 +63,8 @@ class TriBlock extends StatelessWidget {
       (s) => s.showEnglishTranslation,
     );
     final uiLang = context.select<AppState, String>((s) => s.lang);
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final content = _contentLang;
     final primary = text.tr(content);
 
@@ -62,13 +76,15 @@ class TriBlock extends StatelessWidget {
       showEnglish: showEnglish,
     );
 
-    final primaryStyle = (compact
-            ? Theme.of(context).textTheme.bodyLarge
-            : Theme.of(context).textTheme.titleMedium)
-        ?.copyWith(fontWeight: FontWeight.w700);
-    final secondaryStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      color: scheme.onSurfaceVariant,
-      fontSize: 15,
+    final primaryStyle = (large
+            ? theme.textTheme.headlineSmall
+            : compact
+            ? theme.textTheme.bodyLarge
+            : theme.textTheme.titleMedium)
+        ?.copyWith(fontWeight: FontWeight.w700, color: color);
+    final secondaryStyle = theme.textTheme.bodyMedium?.copyWith(
+      color: color ?? scheme.onSurfaceVariant,
+      fontSize: large ? 16 : 15,
       height: uiLang == 'ar' ? 1.5 : 1.4,
     );
 
@@ -76,7 +92,12 @@ class TriBlock extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (audio) ...[
-          AudioButton(text: primary, lang: content, compact: true),
+          AudioButton(
+            text: primary,
+            lang: content,
+            compact: true,
+            onPressed: onPlay,
+          ),
           const SizedBox(width: 8),
         ],
         Expanded(

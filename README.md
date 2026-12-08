@@ -1,16 +1,16 @@
 # Talk To Me Spanish
 
-[![CI](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-171%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-spanish) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![CI](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-182%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-spanish) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-**Latest release: v1.10.11** — see the [Changelog](#changelog) and the Releases page.
+**Latest release: v1.10.14** — see the [Changelog](#changelog) and the Releases page.
 
 Offline-first **Spanish** learning app for Arabic speakers (Flutter, Android). 72 CEFR lessons (A1–C2), 1,816 verbs in 8 tenses, FSRS flashcards, quizzes, a trilingual ES/EN/AR interface with RTL support, bundled `.opus` audio, voice conversation practice, street survival decks, culture notes, grammar and listening labs, speaking drills and timed speed rounds — with **no network permission** in the Android manifest.
 
 - Package: `com.rafaabou.eszero_hero`
 - Min SDK: 24 (Android 7.0) · release APK: arm64 (~68 MB)
 - Course content: `app/assets/course/` (72 lessons + `index.json` + `verbs.json`)
-- Audio: `app/assets/audio/` (~8,310 offline `.opus` clips, MD5-keyed)
-- Tests: 171 passing · analyzer: 0 issues
+- Audio: `app/assets/audio/` (~10,411 offline `.opus` clips, MD5-keyed)
+- Tests: 182 passing · analyzer: 0 issues
 
 ---
 
@@ -150,7 +150,7 @@ It serves the prebuilt web app (`app/build/web`) and opens your browser automati
 - Web support — run in browser
 - `build-all.sh` — one command builds APK + web
 - Lazy tab loading + deferred background sync: cold start ~1.5 s -> ~0.7 s
-- 126/126 tests passing, 0 analyze issues
+- 182/182 tests passing, 0 analyze issues
 
 ---
 
@@ -648,6 +648,15 @@ Apache-2.0 — see `LICENSE` and `NOTICE`.
 ---
 
 ## Changelog
+
+### v1.10.14 (2026-12-08) — full parity with the Portuguese app
+
+- New **Study kit** screen gathers flashcards, grammar, verbs, listening, speaking and culture into Street-kit-style tabs, each with offline audio, save-to-cards and the VLC-style player bar.
+- **Emergency** is no longer a separate home shortcut; it is the red, large-text emergency tab inside Street kit.
+- Street kit now carries the five rent-a-room decks (call/chat, viewing & rules, deal & arrival, house & furniture, contract & area) with 236 new Spanish audio clips.
+- Missing lesson audio clips were regenerated from the bundled lessons; a new test guards every speaker button outside lessons.
+- Gradle heap stays at 2 GB for release builds.
+- Tests: 182 passing, analyzer clean.
 
 ### v1.10.11 — parity with the Portuguese app
 

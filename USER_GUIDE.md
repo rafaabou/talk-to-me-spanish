@@ -1,6 +1,6 @@
 # User Guide — Talk To Me Spanish
 
-**Version 1.10.11**
+**Version 1.10.14**
 
 Learn Spanish from zero to fluency. 100% offline, trilingual (Spanish + English + Arabic). Written for app users: every screen explains what you see and what it does.
 
@@ -54,10 +54,16 @@ The home screen is your dashboard with:
 - **Continue card** — Resume your last lesson with one tap
 - **Progress card** — See how many lessons you've completed and your current streak
 - **Due card** — Words due for review from flashcards
-- **Quick actions** — 6 buttons: Flashcards, Search, Grammar, Favorites, Verbs, Stats
+- **Quick actions** — Flashcards, Search, Grammar, Favorites, Verbs, Stats, Street kit, Study kit, Emergency-free shortcuts, Listening, Weak spots, Speaking, Grammar lab, Culture, Speed round
 - **Bottom Navigation** — 5 tabs: Inicio, Cartas, Verbos, Estadisticas, Cuenta
 - **Quizzes** — One card per level (A1-C2), each with 10 questions
 - **Lessons** — All levels listed with lesson counts and completion status
+
+### Study kit and Street kit
+
+The **Study kit** (Kit de estudio) puts flashcards, grammar, verbs, listening, speaking and culture into the same Street-kit-style tabs, each with offline audio, save-to-cards and the VLC-style player bar: play/pause, stop and rewind, previous/next phrase, seek bar with elapsed/total time, repeat (off / whole deck / one phrase), shuffle, volume and mute.
+
+The **Street kit** (En la calle) keeps the survival decks and the five rent-a-room decks: the phone call and WhatsApp messages, viewing the room and the flat, price, bills, deposit and rules, closing the deal and getting there, plus a house/room/furniture dictionary. Emergency lives in the same tab strip as the red, large-text emergency deck; it has no separate home shortcut.
 
 ### App Bar Actions
 

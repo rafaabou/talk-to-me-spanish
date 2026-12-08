@@ -25,6 +25,7 @@ import 'quick_capture_sheet.dart';
 import 'weak_spots_screen.dart';
 import 'speed_round_screen.dart';
 import 'street_kit_screen.dart';
+import 'study_kit_screen.dart';
 import 'listening_lab_screen.dart';
 import 'speaking_gym_screen.dart';
 import 'grammar_lab_screen.dart';
@@ -466,20 +467,18 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: _QuickAction(
-                    icon: Icons.emergency,
+                    icon: Icons.inventory_2_outlined,
                     label: uiText(
                       lang,
-                      ar: 'طوارئ',
-                      es: 'Emergencia',
-                      other: 'Emergency',
+                      ar: 'حقيبة الدراسة',
+                      es: 'Kit de estudio',
+                      other: 'Study kit',
                     ),
                     onTap:
                         () => Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder:
-                                (_) =>
-                                    const StreetKitScreen(emergencyOnly: true),
+                            builder: (_) => const StudyKitScreen(),
                           ),
                         ),
                   ),

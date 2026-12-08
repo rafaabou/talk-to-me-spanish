@@ -9,7 +9,7 @@ import 'package:talk_to_me_spanish/services/street_kit_repository.dart';
 
 Future<void> _open(
   WidgetTester tester, {
-  bool emergency = false,
+  String? initialCategoryId,
   Map<String, Object> prefs = const {},
 }) async {
   tester.view.physicalSize = const Size(1080, 2400);
@@ -20,7 +20,9 @@ Future<void> _open(
     await tester.pumpWidget(
       MultiProvider(
         providers: [ChangeNotifierProvider(create: (_) => AppState())],
-        child: MaterialApp(home: StreetKitScreen(emergencyOnly: emergency)),
+        child: MaterialApp(
+          home: StreetKitScreen(initialCategoryId: initialCategoryId),
+        ),
       ),
     );
     await Future<void>.delayed(const Duration(milliseconds: 400));
@@ -39,25 +41,24 @@ void main() {
     expect(find.byIcon(Icons.volume_up), findsWidgets);
   });
 
-  testWidgets('emergency deck offers a speaker', (tester) async {
-    await _open(tester, emergency: true);
-    expect(tester.takeException(), isNull);
-    expect(find.byIcon(Icons.volume_up), findsWidgets);
-  });
-
-  testWidgets('emergency cards show the English and Arabic lines', (
+  testWidgets('emergency tab shows the English and Arabic lines', (
     tester,
   ) async {
-    await _open(tester, emergency: true);
+    await _open(tester, initialCategoryId: 'survival_emergency');
     expect(tester.takeException(), isNull);
+    expect(find.byIcon(Icons.volume_up), findsWidgets);
     expect(find.text('Help!'), findsOneWidget);
     expect(find.text('النجدة!'), findsOneWidget);
   });
 
-  testWidgets('emergency cards follow the Arabic interface language', (
+  testWidgets('emergency tab follows the Arabic interface language', (
     tester,
   ) async {
-    await _open(tester, emergency: true, prefs: {'ui_lang': 'ar'});
+    await _open(
+      tester,
+      initialCategoryId: 'survival_emergency',
+      prefs: {'ui_lang': 'ar'},
+    );
     expect(tester.takeException(), isNull);
     expect(find.text('النجدة!'), findsOneWidget);
     expect(find.text('Help!'), findsNothing);
@@ -94,11 +95,16 @@ void main() {
 
   test('the bundled street kit loads with usable content', () async {
     final kit = await StreetKitRepository.instance.load();
-    expect(kit.categories, hasLength(8));
-    expect(kit.categories.fold<int>(0, (n, c) => n + c.items.length), 43);
+    expect(kit.categories, hasLength(13));
+    expect(kit.categories.fold<int>(0, (n, c) => n + c.items.length), 279);
     expect(kit.emergencyItems.length, 5);
     expect(kit.byId('survival_airport'), isNotNull);
     expect(kit.byId('survival_emergency'), isNotNull);
+    expect(kit.byId('rental_call'), isNotNull);
+    expect(kit.byId('rental_visit'), isNotNull);
+    expect(kit.byId('rental_deal'), isNotNull);
+    expect(kit.byId('rental_home'), isNotNull);
+    expect(kit.byId('rental_terms'), isNotNull);
     for (final category in kit.categories) {
       expect(category.items, isNotEmpty, reason: category.id);
       for (final item in category.items) {
@@ -118,5 +124,20 @@ void main() {
       airport.items.any((i) => i.text.ar == 'أين مكتب تسجيل الوصول؟'),
       isTrue,
     );
+  });
+
+  test('rental decks cover the visit and the house dictionary', () async {
+    final kit = await StreetKitRepository.instance.load();
+    final visit = kit.byId('rental_visit')!;
+    expect(visit.items, hasLength(56));
+    expect(
+      visit.items.any(
+        (i) => i.text.es == '¿Puedo ver la habitación y el piso, por favor?',
+      ),
+      isTrue,
+    );
+    final home = kit.byId('rental_home')!;
+    expect(home.items, hasLength(62));
+    expect(home.items.any((i) => i.text.es == 'habitación'), isTrue);
   });
 }
