@@ -1,8 +1,8 @@
 # Talk To Me Spanish
 
-[![CI](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-182%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-spanish) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![CI](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-197%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-spanish) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-**Latest release: v1.10.14** — see the [Changelog](#changelog) and the Releases page.
+**Latest release: v1.10.21** — see the [Changelog](#changelog) and the Releases page.
 
 Offline-first **Spanish** learning app for Arabic speakers (Flutter, Android). 72 CEFR lessons (A1–C2), 1,816 verbs in 8 tenses, FSRS flashcards, quizzes, a trilingual ES/EN/AR interface with RTL support, bundled `.opus` audio, voice conversation practice, street survival decks, culture notes, grammar and listening labs, speaking drills and timed speed rounds — with **no network permission** in the Android manifest.
 
@@ -150,7 +150,7 @@ It serves the prebuilt web app (`app/build/web`) and opens your browser automati
 - Web support — run in browser
 - `build-all.sh` — one command builds APK + web
 - Lazy tab loading + deferred background sync: cold start ~1.5 s -> ~0.7 s
-- 182/182 tests passing, 0 analyze issues
+- 197/197 tests passing, 0 analyze issues
 
 ---
 
@@ -241,7 +241,7 @@ git clone https://github.com/rafaabou/talk-to-me-spanish.git
 cd espanol-zero-to-hero/app
 flutter pub get
 flutter analyze              # Must be 0 issues
-flutter test                 # Must pass 126 tests
+flutter test                 # Must pass 197 tests
 
 # 5. Build release APK
 JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
@@ -633,7 +633,7 @@ See `SECURITY.md` for the full security policy and vulnerability reporting proce
 ```bash
 cd app
 flutter analyze              # Must be 0 issues
-flutter test                 # Must pass 126 tests
+flutter test                 # Must pass 197 tests
 git status                   # Nothing unintended staged
 dart format --set-exit-if-changed --output=none .  # Format check
 gitleaks detect --no-git -c .gitleaks.toml         # Optional local secret scan
@@ -648,6 +648,14 @@ Apache-2.0 — see `LICENSE` and `NOTICE`.
 ---
 
 ## Changelog
+
+### v1.10.21 (2026-12-10) — Listen to every sentence, in sync with Portuguese
+
+- New **Listen all** home shortcut plays all 1,594 course sentences (dialogue, speaking and vocabulary examples): English once, Spanish repeated 1/2/3/7/10 times, English again half-way and at the end. Level filters A1-C2, every phrase listed in Spanish, English and Arabic, tap any phrase to start from it.
+- Playback loads one sentence pattern at a time (instant start, ~1 s) and the list rebuilds only when the sentence changes, so scrolling while playing stays smooth. VLC repeat (sentence/all) and shuffle work over whole sentences.
+- 1,306 new English audio clips generated offline; every sentence now has Spanish and English audio.
+- About screen shows the real version (was hardcoded 1.10.2), guarded by a test against pubspec.yaml.
+- Tests: 197 passing.
 
 ### v1.10.14 (2026-12-08) — full parity with the Portuguese app
 

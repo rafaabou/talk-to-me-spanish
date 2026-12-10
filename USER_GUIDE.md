@@ -1,6 +1,6 @@
 # User Guide — Talk To Me Spanish
 
-**Version 1.10.14**
+**Version 1.10.21**
 
 Learn Spanish from zero to fluency. 100% offline, trilingual (Spanish + English + Arabic). Written for app users: every screen explains what you see and what it does.
 

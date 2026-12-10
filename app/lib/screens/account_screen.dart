@@ -7,6 +7,10 @@ import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
 import 'package:provider/provider.dart';
 
+/// Version shown in About. Keep in sync with `version:` in pubspec.yaml —
+/// guarded by test/app_version_test.dart.
+const appVersionName = '1.10.21';
+
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
 
@@ -257,7 +261,7 @@ class _AccountScreenState extends State<AccountScreen> {
             _buildInfoRow('App', 'Talk To Me'),
             _buildInfoRow(
               uiText(lang, ar: 'الإصدار', es: 'Versión', other: 'Version'),
-              '1.10.2',
+              appVersionName,
             ),
             _buildInfoRow(
               uiText(lang, ar: 'المؤلف', es: 'Autor', other: 'Author'),

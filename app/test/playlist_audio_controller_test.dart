@@ -97,4 +97,52 @@ void main() {
     await controller.stop();
     expect(controller.position, Duration.zero);
   });
+
+  test('queue mode pages a flat list without loading it all', () async {
+    final controller = PlaylistAudioController();
+    final tracks = [for (var i = 0; i < 30; i++) PlaylistTrack.es('f$i')];
+
+    await controller.loadQueue(tracks, groupSize: 10, index: 12);
+    expect(controller.index, 12);
+    expect(controller.currentTrack?.title, 'f12');
+
+    await controller.next();
+    expect(controller.index, 13);
+
+    await controller.loadQueue(tracks, groupSize: 10, index: 19);
+    await controller.next();
+    expect(controller.index, 20); // crosses into the next group
+    await controller.next();
+    expect(controller.index, 21);
+    await controller.previous();
+    expect(controller.index, 20);
+    await controller.previous();
+    expect(controller.index, 19);
+  });
+
+  test('queue mode stops at the end and wraps with repeat all', () async {
+    final controller = PlaylistAudioController();
+    final tracks = [for (var i = 0; i < 30; i++) PlaylistTrack.es('f$i')];
+    await controller.loadQueue(tracks, groupSize: 10, index: 29);
+
+    await controller.next();
+    expect(controller.index, 29);
+    controller.cycleRepeat();
+    await controller.next();
+    expect(controller.index, 0);
+    await controller.previous();
+    expect(controller.index, 29);
+  });
+
+  test('load after loadQueue returns to plain playlist behaviour', () async {
+    final controller = PlaylistAudioController();
+    await controller.loadQueue(
+      [for (var i = 0; i < 10; i++) PlaylistTrack.es('q$i')],
+      groupSize: 5,
+      index: 4,
+    );
+    await controller.load([PlaylistTrack.es('a'), PlaylistTrack.es('b')]);
+    await controller.next();
+    expect(controller.index, 1);
+  });
 }

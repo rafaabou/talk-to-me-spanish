@@ -27,6 +27,7 @@ import 'speed_round_screen.dart';
 import 'street_kit_screen.dart';
 import 'study_kit_screen.dart';
 import 'listening_lab_screen.dart';
+import 'listen_all_screen.dart';
 import 'speaking_gym_screen.dart';
 import 'grammar_lab_screen.dart';
 import 'culture_screen.dart';
@@ -521,6 +522,25 @@ class _HomeScreenState extends State<HomeScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (_) => const SpeakingGymScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.headphones,
+                    label: uiText(
+                      lang,
+                      ar: 'استمع للكل',
+                      es: 'Escuchar todo',
+                      other: 'Listen all',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const ListenAllScreen(),
                           ),
                         ),
                   ),

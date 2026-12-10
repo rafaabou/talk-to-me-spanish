@@ -1,7 +1,7 @@
 name: talk_to_me_spanish
 description: "Talk To Me Spanish By Mohamed Rafaa Tounekti"
 publish_to: 'none'
-version: 1.10.14+28
+version: 1.10.21+35
 
 environment:
   sdk: ^3.7.2
@@ -46,6 +46,7 @@ flutter:
     - assets/course/levels/
     - assets/course/index.json
     - assets/course/verbs.json
+    - assets/listening/
     - assets/audio/
     - assets/culture/
     - assets/street/
