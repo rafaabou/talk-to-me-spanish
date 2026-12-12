@@ -4,10 +4,13 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:audio_service/audio_service.dart';
 import 'screens/main_shell.dart';
 import 'screens/flashcard_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'services/app_state.dart';
+import 'services/playlist_audio_controller.dart';
+import 'services/playlist_audio_handler.dart';
 import 'services/progress_service.dart';
 import 'services/ui_text.dart';
 
@@ -31,6 +34,20 @@ void main() async {
     } catch (_) {
       // The cache directory does not exist until something has played once.
     }
+  }
+  // Background playback with the screen off (media notification + lock
+  // screen controls). Unsupported platforms (desktop/web) just skip it.
+  try {
+    await AudioService.init(
+      builder: () => PlaylistAudioHandler(PlaylistAudioController.instance),
+      config: const AudioServiceConfig(
+        androidNotificationChannelId: 'com.rafaabou.eszero_hero.audio',
+        androidNotificationChannelName: 'Audio playback',
+        androidStopForegroundOnPause: false,
+      ),
+    );
+  } catch (_) {
+    // Playback still works in-app without the media session.
   }
   runApp(const EszeroApp());
 }

@@ -1,8 +1,8 @@
 # Talk To Me Spanish
 
-[![CI](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-197%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-spanish) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![CI](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-200%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-spanish) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-**Latest release: v1.10.21** — see the [Changelog](#changelog) and the Releases page.
+**Latest release: v1.10.22** — see the [Changelog](#changelog) and the Releases page.
 
 Offline-first **Spanish** learning app for Arabic speakers (Flutter, Android). 72 CEFR lessons (A1–C2), 1,816 verbs in 8 tenses, FSRS flashcards, quizzes, a trilingual ES/EN/AR interface with RTL support, bundled `.opus` audio, voice conversation practice, street survival decks, culture notes, grammar and listening labs, speaking drills and timed speed rounds — with **no network permission** in the Android manifest.
 
@@ -150,7 +150,7 @@ It serves the prebuilt web app (`app/build/web`) and opens your browser automati
 - Web support — run in browser
 - `build-all.sh` — one command builds APK + web
 - Lazy tab loading + deferred background sync: cold start ~1.5 s -> ~0.7 s
-- 197/197 tests passing, 0 analyze issues
+- 200/200 tests passing, 0 analyze issues
 
 ---
 
@@ -241,7 +241,7 @@ git clone https://github.com/rafaabou/talk-to-me-spanish.git
 cd espanol-zero-to-hero/app
 flutter pub get
 flutter analyze              # Must be 0 issues
-flutter test                 # Must pass 197 tests
+flutter test                 # Must pass 200 tests
 
 # 5. Build release APK
 JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
@@ -633,7 +633,7 @@ See `SECURITY.md` for the full security policy and vulnerability reporting proce
 ```bash
 cd app
 flutter analyze              # Must be 0 issues
-flutter test                 # Must pass 197 tests
+flutter test                 # Must pass 200 tests
 git status                   # Nothing unintended staged
 dart format --set-exit-if-changed --output=none .  # Format check
 gitleaks detect --no-git -c .gitleaks.toml         # Optional local secret scan
@@ -648,6 +648,11 @@ Apache-2.0 — see `LICENSE` and `NOTICE`.
 ---
 
 ## Changelog
+
+### v1.10.22 (2026-12-11) — playback continues with the screen off
+
+- Playlist playback (Listen all, street/study kits) now runs as a media session with a notification: previous/play-pause/stop/next stay available and audio keeps playing when the screen is turned off. Swiping the app from recents stops playback.
+- Tests: 200 passing.
 
 ### v1.10.21 (2026-12-10) — Listen to every sentence, in sync with Portuguese
 

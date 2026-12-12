@@ -1,7 +1,7 @@
 name: talk_to_me_spanish
 description: "Talk To Me Spanish By Mohamed Rafaa Tounekti"
 publish_to: 'none'
-version: 1.10.21+35
+version: 1.10.22+36
 
 environment:
   sdk: ^3.7.2
@@ -23,6 +23,7 @@ dependencies:
   share_plus: ^12.0.2
   speech_to_text: ^7.0.0
   record: ^6.1.2
+  audio_service: ^0.18.19
 
 dev_dependencies:
   flutter_test:
