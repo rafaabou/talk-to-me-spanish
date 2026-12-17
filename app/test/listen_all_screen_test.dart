@@ -83,6 +83,8 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('صباح الخير! دعونا نتعلم الأبجدية.'), findsOneWidget);
-    expect(find.text('Aleatorio'), findsOneWidget);
+    expect(find.text('Aleatorio'), findsNothing);
+    expect(find.text('Dictado'), findsNothing);
+    expect(find.text('Exportar audio'), findsNothing);
   });
 }

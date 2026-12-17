@@ -1,20 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/app_state.dart';
 import '../services/playlist_audio_controller.dart';
 import '../services/progress_service.dart';
 import '../services/sentence_listening_service.dart';
-import 'dictation_screen.dart';
 import '../services/ui_text.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/vlc_player_bar.dart';
@@ -157,19 +151,6 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
     });
   }
 
-  void _startRandom() {
-    final filtered = _filtered;
-    if (filtered.length < 2) {
-      _start();
-      return;
-    }
-    var index = Random().nextInt(filtered.length);
-    if (index == _currentSentence.value) {
-      index = (index + 1) % filtered.length;
-    }
-    _start(index);
-  }
-
   void _recordReplay(int sentenceIndex) {
     if (_level == '★') return;
     final filtered = _filtered;
@@ -222,54 +203,6 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
   Future<void> _persistKnown() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList('listen_known', _known.toList());
-  }
-
-  /// Concatenates the English + Spanish clips of the current filter into
-  /// one audio file and shares it. On-device there is no MP3 encoder, so the
-  /// file is a single .opus stream (plays in VLC and most players).
-  Future<void> _exportAudio() async {
-    final filtered = _filtered;
-    final lang = context.read<AppState>().lang;
-    final messenger = ScaffoldMessenger.of(context);
-    if (filtered.length > 400) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            uiText(
-              lang,
-              ar: 'اختر مستوى واحداً للتصدير',
-              es: 'Elige un nivel (A1–C2) para exportar',
-              other: 'Choose one level (A1–C2) to export',
-            ),
-          ),
-        ),
-      );
-      return;
-    }
-    final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/listen_${_level ?? 'all'}.opus');
-    final sink = file.openWrite();
-    for (final sentence in filtered) {
-      for (final track in [
-        PlaylistTrack.en(sentence.en),
-        PlaylistTrack.es(sentence.es),
-      ]) {
-        final data = await rootBundle.load(track.asset);
-        sink.add(data.buffer.asUint8List());
-      }
-    }
-    await sink.close();
-    await SharePlus.instance.share(
-      ShareParams(
-        files: [
-          XFile(
-            file.path,
-            mimeType: 'audio/ogg',
-            name: file.uri.pathSegments.last,
-          ),
-        ],
-      ),
-    );
   }
 
   void _setLevel(String? level) {
@@ -444,67 +377,6 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
                                             other: 'Start listening',
                                           ),
                                         ),
-                                      ),
-                                      const SizedBox(height: 8),
-                                      Wrap(
-                                        spacing: 8,
-                                        children: [
-                                          OutlinedButton.icon(
-                                            onPressed:
-                                                filtered.isEmpty
-                                                    ? null
-                                                    : () => Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                        builder:
-                                                            (_) =>
-                                                                DictationScreen(
-                                                                  sentences:
-                                                                      filtered,
-                                                                ),
-                                                      ),
-                                                    ),
-                                            icon: const Icon(Icons.edit_note),
-                                            label: Text(
-                                              uiText(
-                                                lang,
-                                                ar: 'إملاء',
-                                                es: 'Dictado',
-                                                other: 'Dictation',
-                                              ),
-                                            ),
-                                          ),
-                                          OutlinedButton.icon(
-                                            onPressed:
-                                                filtered.isEmpty
-                                                    ? null
-                                                    : _exportAudio,
-                                            icon: const Icon(Icons.share),
-                                            label: Text(
-                                              uiText(
-                                                lang,
-                                                ar: 'تصدير الصوت',
-                                                es: 'Exportar audio',
-                                                other: 'Export audio',
-                                              ),
-                                            ),
-                                          ),
-                                          OutlinedButton.icon(
-                                            onPressed:
-                                                filtered.isEmpty
-                                                    ? null
-                                                    : _startRandom,
-                                            icon: const Icon(Icons.casino),
-                                            label: Text(
-                                              uiText(
-                                                lang,
-                                                ar: 'عشوائي',
-                                                es: 'Aleatorio',
-                                                other: 'Random',
-                                              ),
-                                            ),
-                                          ),
-                                        ],
                                       ),
                                     ],
                                   ),

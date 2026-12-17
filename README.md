@@ -1,8 +1,8 @@
 # Talk To Me Spanish
 
-[![CI](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-206%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-spanish) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![CI](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-spanish/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-204%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-spanish) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-**Latest release: v1.10.24** — see the [Changelog](#changelog) and the Releases page.
+**Latest release: v1.10.25** — see the [Changelog](#changelog) and the Releases page.
 
 Offline-first **Spanish** learning app for Arabic speakers (Flutter, Android). 72 CEFR lessons (A1–C2), 1,816 verbs in 8 tenses, FSRS flashcards, quizzes, a trilingual ES/EN/AR interface with RTL support, bundled `.opus` audio, voice conversation practice, street survival decks, culture notes, grammar and listening labs, speaking drills and timed speed rounds — with **no network permission** in the Android manifest.
 
@@ -150,7 +150,7 @@ It serves the prebuilt web app (`app/build/web`) and opens your browser automati
 - Web support — run in browser
 - `build-all.sh` — one command builds APK + web
 - Lazy tab loading + deferred background sync: cold start ~1.5 s -> ~0.7 s
-- 206/206 tests passing, 0 analyze issues
+- 204/204 tests passing, 0 analyze issues
 
 ---
 
@@ -241,7 +241,7 @@ git clone https://github.com/rafaabou/talk-to-me-spanish.git
 cd espanol-zero-to-hero/app
 flutter pub get
 flutter analyze              # Must be 0 issues
-flutter test                 # Must pass 206 tests
+flutter test                 # Must pass 204 tests
 
 # 5. Build release APK
 JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
@@ -633,7 +633,7 @@ See `SECURITY.md` for the full security policy and vulnerability reporting proce
 ```bash
 cd app
 flutter analyze              # Must be 0 issues
-flutter test                 # Must pass 206 tests
+flutter test                 # Must pass 204 tests
 git status                   # Nothing unintended staged
 dart format --set-exit-if-changed --output=none .  # Format check
 gitleaks detect --no-git -c .gitleaks.toml         # Optional local secret scan
@@ -648,6 +648,11 @@ Apache-2.0 — see `LICENSE` and `NOTICE`.
 ---
 
 ## Changelog
+
+### v1.10.25 (2026-12-17) — Listen-all back to basics
+
+- Removed the Dictation, Export audio and Random buttons from Listen-all (and the dictation screen). The screen is back to the sentence list, level filters and Start listening; player-bar shuffle still jumps randomly.
+- Tests: 204 passing.
 
 ### v1.10.24 (2026-12-16) — Random button in Listen-all
 

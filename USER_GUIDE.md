@@ -1,6 +1,6 @@
 # User Guide — Talk To Me Spanish
 
-**Version 1.10.24**
+**Version 1.10.25**
 
 Learn Spanish from zero to fluency. 100% offline, trilingual (Spanish + English + Arabic). Written for app users: every screen explains what you see and what it does.
 
@@ -56,7 +56,7 @@ The home screen is your dashboard with:
 - **Due card** — Words due for review from flashcards
 - **Quick actions** — Flashcards, Search, Grammar, Favorites, Verbs, Stats, Street kit, Study kit, Emergency-free shortcuts, Listening, Weak spots, Speaking, Grammar lab, Culture, Speed round
 
-**Listen all** plays all 1,594 course sentences: English once, Spanish repeated (1/2/3/7/10 in Settings), English again half-way and at the end. Every phrase is listed in Spanish, English and Arabic with its level; tap any phrase to start there, or use the Aleatorio (Random) button to jump to a random sentence. It resumes where you stopped, sentences replayed three times collect into a Difficult deck and your flashcard review, and the circle button marks a sentence as learned. Use Dictation to type what you hear, or Export audio to share one level as a single audio file. The player bar has speed and sleep-timer buttons, and playback continues in the background with the screen off.
+**Listen all** plays all 1,594 course sentences: English once, Spanish repeated (1/2/3/7/10 in Settings), English again half-way and at the end. Every phrase is listed in Spanish, English and Arabic with its level; tap any phrase to start there. It resumes where you stopped, sentences replayed three times collect into a Difficult deck and your flashcard review, and the circle button marks a sentence as learned. The player bar has speed and sleep-timer buttons, and playback continues in the background with the screen off.
 - **Bottom Navigation** — 5 tabs: Inicio, Cartas, Verbos, Estadisticas, Cuenta
 - **Quizzes** — One card per level (A1-C2), each with 10 questions
 - **Lessons** — All levels listed with lesson counts and completion status
