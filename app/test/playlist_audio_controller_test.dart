@@ -176,4 +176,14 @@ void main() {
     controller.cycleSleepTimer();
     expect(controller.sleepMode, SleepMode.off);
   });
+
+  test('enabling shuffle in queue mode jumps to a random sentence', () async {
+    final controller = PlaylistAudioController();
+    final tracks = [for (var i = 0; i < 30; i++) PlaylistTrack.es('f$i')];
+    await controller.loadQueue(tracks, groupSize: 10, index: 0);
+    controller.toggleShuffle();
+    expect(controller.shuffle, isTrue);
+    expect(controller.index, isNot(0));
+    expect(controller.index % 10, 0);
+  });
 }

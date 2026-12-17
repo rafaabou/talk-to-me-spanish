@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -154,6 +155,19 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
       _tracksPerSentence = perSentence;
       _started = true;
     });
+  }
+
+  void _startRandom() {
+    final filtered = _filtered;
+    if (filtered.length < 2) {
+      _start();
+      return;
+    }
+    var index = Random().nextInt(filtered.length);
+    if (index == _currentSentence.value) {
+      index = (index + 1) % filtered.length;
+    }
+    _start(index);
   }
 
   void _recordReplay(int sentenceIndex) {
@@ -472,6 +486,21 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
                                                 ar: 'تصدير الصوت',
                                                 es: 'Exportar audio',
                                                 other: 'Export audio',
+                                              ),
+                                            ),
+                                          ),
+                                          OutlinedButton.icon(
+                                            onPressed:
+                                                filtered.isEmpty
+                                                    ? null
+                                                    : _startRandom,
+                                            icon: const Icon(Icons.casino),
+                                            label: Text(
+                                              uiText(
+                                                lang,
+                                                ar: 'عشوائي',
+                                                es: 'Aleatorio',
+                                                other: 'Random',
                                               ),
                                             ),
                                           ),

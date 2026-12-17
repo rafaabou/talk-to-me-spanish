@@ -433,9 +433,13 @@ class PlaylistAudioController extends ChangeNotifier {
 
   void toggleShuffle() {
     _shuffle = !_shuffle;
-    // Queue mode shuffles whole sentences itself; shuffling one group's clips
-    // would break the English/Portuguese pattern.
-    if (!_queueMode) {
+    if (_queueMode) {
+      // Jump to a random sentence right away so the new pick is heard and
+      // shown immediately, not only when the current sentence ends.
+      // (Queue mode shuffles whole sentences itself; shuffling one group's
+      // clips would break the English/Portuguese pattern.)
+      if (_shuffle) unawaited(_jumpTo(_randomGroupStart()));
+    } else {
       unawaited(
         _player?.setShuffleModeEnabled(_shuffle) ?? Future<void>.value(),
       );
