@@ -54,14 +54,14 @@ class SentenceListeningRepository {
   }
 }
 
-/// Tracks one sentence contributes to the playlist: English once, [native]
+/// Tracks one sentence contributes to the playlist: English once, Spanish
 /// [repeats] times, English again half-way (when there is one) and at the end.
 int sentencePatternLength(int repeats) {
   final n = repeats.clamp(1, 10);
   return 2 + n + (n > 1 ? 1 : 0);
 }
 
-/// The listening pattern the learner asked for: English once, [native]
+/// The listening pattern the learner asked for: English once, Spanish
 /// [repeats] times, English again at the half-way point, then English once
 /// more at the end.
 List<PlaylistTrack> buildSentencePlaylist(
@@ -73,7 +73,7 @@ List<PlaylistTrack> buildSentencePlaylist(
   final tracks = <PlaylistTrack>[];
   for (final sentence in sentences) {
     // One hashing pass per clip: the pattern reuses the same English and
-    // [native] track objects instead of rebuilding them per repetition.
+    // Spanish track objects instead of rebuilding them per repetition.
     final en = PlaylistTrack.en(sentence.en);
     final pt = PlaylistTrack.es(sentence.es);
     tracks.add(en);
@@ -85,3 +85,9 @@ List<PlaylistTrack> buildSentencePlaylist(
   }
   return tracks;
 }
+
+/// FSRS key prefix for sentences the learner keeps replaying in Listen-all.
+const difficultSentencePrefix = 'listenSentence|';
+
+String difficultSentenceKey(SentencePair s) =>
+    '$difficultSentencePrefix${s.level}|${s.es}';

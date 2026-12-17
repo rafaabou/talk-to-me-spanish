@@ -1,8 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/course_models.dart';
 import '../services/app_state.dart';
+import '../services/sentence_listening_service.dart';
 import '../services/course_repository.dart';
 import '../services/progress_service.dart';
 import '../services/notification_service.dart';
@@ -275,6 +279,7 @@ class _HomeScreenState extends State<HomeScreen> {
               _ContinueCard(lessonId: _lastOpened!, onTap: _resume),
               const SizedBox(height: 12),
             ],
+            const _ContinueListeningCard(),
             _buildProgressCard(totalCompleted, totalLessons, lang, _streak),
             const SizedBox(height: 12),
             if (_dueCount > 0) _DueCard(dueCount: _dueCount, lang: lang),
@@ -1357,6 +1362,82 @@ class _DueCard extends StatelessWidget {
               const Icon(Icons.chevron_right),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ContinueListeningCard extends StatefulWidget {
+  const _ContinueListeningCard();
+
+  @override
+  State<_ContinueListeningCard> createState() => _ContinueListeningCardState();
+}
+
+class _ContinueListeningCardState extends State<_ContinueListeningCard> {
+  String? _sentence;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString('listen_resume');
+    if (raw == null) return;
+    try {
+      final resume = jsonDecode(raw) as Map<String, dynamic>;
+      final key = resume['key'] as String?;
+      if (key == null) return;
+      final all = await SentenceListeningRepository.instance.load();
+      SentencePair? match;
+      for (final sentence in all) {
+        if ('${sentence.level}|${sentence.es}' == key) {
+          match = sentence;
+          break;
+        }
+      }
+      if (!mounted || match == null) return;
+      setState(() => _sentence = match!.es);
+    } catch (_) {
+      // A stale resume point just hides the card.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final sentence = _sentence;
+    if (sentence == null) return const SizedBox.shrink();
+    final lang = context.watch<AppState>().lang;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          leading: const Icon(Icons.headphones),
+          title: Text(
+            uiText(
+              lang,
+              ar: 'تابع الاستماع',
+              es: 'Seguir escuchando',
+              other: 'Continue listening',
+            ),
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          subtitle: Text(
+            sentence,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap:
+              () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ListenAllScreen()),
+              ),
         ),
       ),
     );

@@ -9,7 +9,7 @@ import 'package:provider/provider.dart';
 
 /// Version shown in About. Keep in sync with `version:` in pubspec.yaml —
 /// guarded by test/app_version_test.dart.
-const appVersionName = '1.10.22';
+const appVersionName = '1.10.23';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});

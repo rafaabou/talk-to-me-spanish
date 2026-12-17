@@ -54,7 +54,7 @@ class VlcPlayerBar extends StatelessWidget {
                           RepeatMode.off => uiText(
                             lang,
                             ar: 'تكرار متوقف',
-                            es: 'Repetición desactivada',
+                            es: 'Repetición apagada',
                             other: 'Repeat off',
                           ),
                           RepeatMode.all => uiText(
@@ -85,6 +85,62 @@ class VlcPlayerBar extends StatelessWidget {
                           other: 'Shuffle',
                         ),
                         onPressed: controller.toggleShuffle,
+                      ),
+                      IconButton(
+                        icon: Text(
+                          controller.playbackSpeed == 1.0
+                              ? '1×'
+                              : '${controller.playbackSpeed}×',
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
+                        color:
+                            controller.playbackSpeed == 1.0
+                                ? scheme.onSurfaceVariant
+                                : scheme.primary,
+                        visualDensity: VisualDensity.compact,
+                        constraints: const BoxConstraints.tightFor(
+                          width: 40,
+                          height: 36,
+                        ),
+                        padding: EdgeInsets.zero,
+                        tooltip: uiText(
+                          lang,
+                          ar: 'السرعة',
+                          es: 'Velocidad',
+                          other: 'Speed',
+                        ),
+                        onPressed: controller.cycleSpeed,
+                      ),
+                      _compactIcon(
+                        icon:
+                            controller.sleepMode == SleepMode.off
+                                ? Icons.bedtime_outlined
+                                : Icons.bedtime,
+                        color:
+                            controller.sleepMode == SleepMode.off
+                                ? scheme.onSurfaceVariant
+                                : scheme.primary,
+                        tooltip: switch (controller.sleepMode) {
+                          SleepMode.off => uiText(
+                            lang,
+                            ar: 'مؤقت النوم متوقف',
+                            es: 'Temporizador apagado',
+                            other: 'Sleep timer off',
+                          ),
+                          SleepMode.minutes => uiText(
+                            lang,
+                            ar: 'النوم بعد ${controller.sleepMinutes} دقيقة',
+                            es: 'Dormir en ${controller.sleepMinutes} min',
+                            other: 'Sleep in ${controller.sleepMinutes} min',
+                          ),
+                          SleepMode.endOfSentence => uiText(
+                            lang,
+                            ar: 'النوم نهاية الجملة',
+                            es: 'Parar al final de la frase',
+                            other: 'Stop at end of sentence',
+                          ),
+                        },
+                        onPressed: controller.cycleSleepTimer,
                       ),
                     ],
                   ),

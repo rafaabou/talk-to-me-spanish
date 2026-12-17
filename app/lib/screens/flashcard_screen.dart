@@ -6,6 +6,7 @@ import '../services/app_state.dart';
 import '../services/content_index.dart';
 import '../services/fsrs.dart';
 import '../services/progress_service.dart';
+import '../services/sentence_listening_service.dart';
 import '../widgets/audio_button.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
@@ -82,6 +83,19 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
         words.add(VocabWord(v.text.es, v.ipa, v.text.en, v.text.ar));
         keys.add(key);
         if (v.example != null) examples[key] = v.example!;
+      }
+    }
+    // Difficult Listen-all sentences join the same FSRS queue.
+    if (!lessonOnly) {
+      final listening = await SentenceListeningRepository.instance.load();
+      final byKey = {for (final s in listening) difficultSentenceKey(s): s};
+      for (final entry in due.entries) {
+        if (!entry.key.startsWith(difficultSentencePrefix)) continue;
+        if (weakKeys != null && !weakKeys.contains(entry.key)) continue;
+        final sentence = byKey[entry.key];
+        if (sentence == null) continue;
+        words.add(VocabWord(sentence.es, '', sentence.en, sentence.ar));
+        keys.add(entry.key);
       }
     }
     // A weak review keeps the ranked order; a normal session shuffles.

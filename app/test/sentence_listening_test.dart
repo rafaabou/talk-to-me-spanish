@@ -114,4 +114,11 @@ void main() {
     expect(a1.every((s) => s.level == 'A1'), isTrue);
     expect(sentencesForLevel(all, null), same(all));
   });
+
+  test('difficult sentence key carries the level and text', () {
+    final key = difficultSentenceKey(_pair('Hola', 'Hello'));
+    expect(key, startsWith(difficultSentencePrefix));
+    expect(key, contains('A1'));
+    expect(key, contains('Hola'));
+  });
 }

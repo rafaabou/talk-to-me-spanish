@@ -145,4 +145,35 @@ void main() {
     await controller.next();
     expect(controller.index, 1);
   });
+
+  test('speed cycles through 1, 1.25, 1.5 and 0.75', () {
+    final controller = PlaylistAudioController();
+    expect(controller.playbackSpeed, 1.0);
+    controller.cycleSpeed();
+    expect(controller.playbackSpeed, 1.25);
+    controller.cycleSpeed();
+    expect(controller.playbackSpeed, 1.5);
+    controller.cycleSpeed();
+    expect(controller.playbackSpeed, 0.75);
+    controller.cycleSpeed();
+    expect(controller.playbackSpeed, 1.0);
+  });
+
+  test('sleep timer cycles off, minutes, end of sentence, off', () async {
+    final controller = PlaylistAudioController();
+    await controller.load([PlaylistTrack.es('uno')]);
+    expect(controller.sleepMode, SleepMode.off);
+
+    controller.cycleSleepTimer();
+    expect(controller.sleepMode, SleepMode.minutes);
+    expect(controller.sleepMinutes, 15);
+    controller.cycleSleepTimer();
+    expect(controller.sleepMinutes, 30);
+    controller.cycleSleepTimer();
+    expect(controller.sleepMinutes, 45);
+    controller.cycleSleepTimer();
+    expect(controller.sleepMode, SleepMode.endOfSentence);
+    controller.cycleSleepTimer();
+    expect(controller.sleepMode, SleepMode.off);
+  });
 }

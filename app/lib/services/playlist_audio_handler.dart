@@ -44,7 +44,7 @@ class PlaylistAudioHandler extends BaseAudioHandler
         playing: playing,
         updatePosition: _controller.position,
         bufferedPosition: _controller.position,
-        speed: playing ? 1.0 : 0.0,
+        speed: playing ? _controller.playbackSpeed : 0.0,
         processingState:
             playing ? AudioProcessingState.ready : AudioProcessingState.idle,
       ),

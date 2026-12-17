@@ -26,6 +26,8 @@ class PlaylistTrack {
 
 enum RepeatMode { off, all, one }
 
+enum SleepMode { off, minutes, endOfSentence }
+
 /// Playlist playback for the street kit, driven by the VLC-style bar.
 ///
 /// Owns a second [AudioPlayer] so the single-clip [AudioService] keeps its
@@ -59,6 +61,12 @@ class PlaylistAudioController extends ChangeNotifier {
   bool _shuffle = false;
   final math.Random _random = math.Random();
 
+  double _speed = 1.0;
+  SleepMode _sleepMode = SleepMode.off;
+  int _sleepMinutes = 15;
+  Timer? _sleepTimer;
+  int? _sleepBaseIndex;
+
   List<PlaylistTrack> get tracks => _tracks;
   int get index => _index;
   bool get isPlaying => _playing;
@@ -68,6 +76,9 @@ class PlaylistAudioController extends ChangeNotifier {
   bool get muted => _muted;
   RepeatMode get repeat => _repeat;
   bool get shuffle => _shuffle;
+  double get playbackSpeed => _speed;
+  SleepMode get sleepMode => _sleepMode;
+  int get sleepMinutes => _sleepMinutes;
   PlaylistTrack? get currentTrack =>
       _tracks.isEmpty ? null : _tracks[_index.clamp(0, _tracks.length - 1)];
 
@@ -103,7 +114,13 @@ class PlaylistAudioController extends ChangeNotifier {
         final next = flat.clamp(0, _tracks.length - 1);
         if (next != _index) {
           _index = next;
-          notifyListeners();
+          if (_sleepMode == SleepMode.endOfSentence &&
+              _sleepBaseIndex != null &&
+              next != _sleepBaseIndex) {
+            _fireSleepTimer();
+          } else {
+            notifyListeners();
+          }
         }
       }),
     );
@@ -211,6 +228,7 @@ class PlaylistAudioController extends ChangeNotifier {
       await p.setLoopMode(_queueMode ? LoopMode.off : _loopMode);
       await p.setShuffleModeEnabled(_queueMode ? false : _shuffle);
       await p.setVolume(_muted ? 0 : _volume);
+      await p.setSpeed(_speed);
       _sourceLoaded = true;
       return true;
     } catch (error) {
@@ -319,7 +337,9 @@ class PlaylistAudioController extends ChangeNotifier {
     if (!_queueMode || _advancing) return;
     _advancing = true;
     try {
-      if (_repeat == RepeatMode.one) {
+      if (_sleepMode == SleepMode.endOfSentence) {
+        _fireSleepTimer();
+      } else if (_repeat == RepeatMode.one) {
         await _replayGroup();
       } else if (_shuffle) {
         await _jumpTo(_randomGroupStart());
@@ -420,6 +440,51 @@ class PlaylistAudioController extends ChangeNotifier {
         _player?.setShuffleModeEnabled(_shuffle) ?? Future<void>.value(),
       );
     }
+    notifyListeners();
+  }
+
+  static const _speedSteps = [1.0, 1.25, 1.5, 0.75];
+
+  void cycleSpeed() {
+    final i = _speedSteps.indexOf(_speed);
+    _speed = _speedSteps[(i + 1) % _speedSteps.length];
+    unawaited(_player?.setSpeed(_speed) ?? Future<void>.value());
+    notifyListeners();
+  }
+
+  /// Cycles off -> 15 -> 30 -> 45 minutes -> end of sentence -> off.
+  void cycleSleepTimer() {
+    _sleepTimer?.cancel();
+    _sleepTimer = null;
+    switch (_sleepMode) {
+      case SleepMode.off:
+        _sleepMode = SleepMode.minutes;
+        _sleepMinutes = 15;
+        _sleepTimer = Timer(const Duration(minutes: 15), _fireSleepTimer);
+      case SleepMode.minutes:
+        if (_sleepMinutes < 45) {
+          _sleepMinutes += 15;
+          _sleepTimer = Timer(
+            Duration(minutes: _sleepMinutes),
+            _fireSleepTimer,
+          );
+        } else {
+          _sleepMode = SleepMode.endOfSentence;
+          _sleepBaseIndex = _index;
+        }
+      case SleepMode.endOfSentence:
+        _sleepMode = SleepMode.off;
+        _sleepBaseIndex = null;
+    }
+    notifyListeners();
+  }
+
+  void _fireSleepTimer() {
+    _sleepTimer = null;
+    _sleepMode = SleepMode.off;
+    _sleepBaseIndex = null;
+    final p = _player;
+    if (p != null && _playing) unawaited(p.pause());
     notifyListeners();
   }
 
